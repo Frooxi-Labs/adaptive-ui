@@ -1,0 +1,32 @@
+{
+    "name": "@frooxi-labs/adaptive-ui",
+    "version": "1.0.1",
+    "license": "SEE LICENSE IN LICENSE",
+    "description": "Headless, type-safe, responsive UI primitives for React & Tailwind CSS.",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/frooxi-labs/adaptive-ui.git"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc -w"
+    },
+    "peerDependencies": {
+        "react": ">=18",
+        "react-dom": ">=18"
+    },
+    "dependencies": {
+        "clsx": "^2.1.0",
+        "tailwind-merge": "^2.2.0"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.0",
+        "@types/react": "^18.0.0",
+        "@types/node": "^20.0.0"
+    }
+}
