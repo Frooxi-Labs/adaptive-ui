@@ -1,6 +1,6 @@
 {
     "name": "@frooxi-labs/adaptive-ui",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "license": "SEE LICENSE IN LICENSE",
     "description": "Headless, type-safe, responsive UI primitives for React & Tailwind CSS.",
     "main": "dist/index.js",
