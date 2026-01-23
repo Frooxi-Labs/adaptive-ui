@@ -1,6 +1,6 @@
 {
     "name": "@frooxi-labs/adaptive-ui",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "license": "SEE LICENSE IN LICENSE",
     "description": "Headless, type-safe, responsive UI primitives for React & Tailwind CSS.",
     "main": "dist/index.js",
@@ -10,7 +10,8 @@
         "url": "https://github.com/frooxi-labs/adaptive-ui.git"
     },
     "publishConfig": {
-        "access": "public"
+        "access": "public",
+        "registry": "https://npm.pkg.github.com"
     },
     "scripts": {
         "build": "tsc",

@@ -15,6 +15,12 @@ export interface TextProps extends Omit<BoxProps, 'color'> {
     decoration?: ResponsiveProp<'underline' | 'overline' | 'line-through' | 'no-underline'>;
     transform?: ResponsiveProp<'uppercase' | 'lowercase' | 'capitalize' | 'normal-case'>;
 
+    // Gradient
+    gradient?: ResponsiveProp<'to-t' | 'to-b' | 'to-r' | 'to-l' | 'to-tr' | 'to-tl' | 'to-br' | 'to-bl' | 'none'>;
+    gradientFrom?: ResponsiveProp<string>;
+    gradientTo?: ResponsiveProp<string>;
+    gradientVia?: ResponsiveProp<string>;
+
     // Line Clamp
     truncate?: boolean;
     lineClamp?: ResponsiveProp<1 | 2 | 3 | 4 | 5 | 6 | 'none'>;
@@ -32,12 +38,18 @@ const decorationMap = (v: string) => `${v}`;
 const transformMap = (v: string) => `${v}`;
 const lineClampMap = (v: string | number) => v === 'none' ? 'line-clamp-none' : `line-clamp-${v}`;
 
+const gradientMap = (v: string) => v === 'none' ? '' : `bg-gradient-${v}`;
+const gradientFromMap = (v: string) => v.startsWith('#') ? `from-[${v}]` : `from-${v}`;
+const gradientToMap = (v: string) => v.startsWith('#') ? `to-[${v}]` : `to-${v}`;
+const gradientViaMap = (v: string) => v.startsWith('#') ? `via-[${v}]` : `via-${v}`;
+
 // --- COMPONENT ---
 export const Text = React.forwardRef<HTMLParagraphElement, PropsWithChildren<TextProps>>(
     ({
         as = 'p',
         className,
         size, weight, align, color, family, leading, tracking, decoration, transform,
+        gradient, gradientFrom, gradientTo, gradientVia,
         truncate, lineClamp,
         children,
         ...props
@@ -54,6 +66,14 @@ export const Text = React.forwardRef<HTMLParagraphElement, PropsWithChildren<Tex
             mapResponsive(decoration, decorationMap),
             mapResponsive(transform, transformMap),
             mapResponsive(lineClamp, lineClampMap),
+
+            // Gradient
+            mapResponsive(gradient, gradientMap),
+            mapResponsive(gradientFrom, gradientFromMap),
+            mapResponsive(gradientTo, gradientToMap),
+            mapResponsive(gradientVia, gradientViaMap),
+            gradient && 'bg-clip-text text-transparent',
+
             truncate && 'truncate'
         );
 
